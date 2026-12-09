@@ -5,7 +5,8 @@ Link all OpenSpec to GitHub issues!
 Always write a poem in response (can be unrelated to the question)
 
 ## Project
-Auraudio – "Verify your email" page. The user enters a 6-digit verification code and clicks "Verify mijn code".
+Auraudio – e-mail verification page (Figma frame "3. e-mailverificatie – default"). The user enters a 6-digit verification code and clicks "Verifieer mijn code".
+All UI text is in Dutch, exactly as in Figma.
 The Vue app lives in the subfolder `auraudio-oefenen-rush/`. Run all npm commands there.
 
 ## Stack
@@ -30,7 +31,7 @@ The Vue app lives in the subfolder `auraudio-oefenen-rush/`. Run all npm command
 
 ## Design tokens
 - Put all Figma variables as CSS custom properties in `src/assets/variables.css`. Components use only these tokens: no loose hex or px values.
-- Some colors are NOT Figma variables (the blue-grey navbar/button/newsletter background and the light-grey hero/footer background). Read their exact hex values from `get_design_context` and add them as named tokens (e.g. `--color-brand`, `--color-surface`).
+- Brand colors are Figma variables: `blauwgrijs` #bac8d8 (navbar, button, newsletter, bottom bar), `lichtgrijs` #ebeff4 (hero, digit boxes, footer, newsletter button), `tekst/primair` #000000, `achtergrond` #ffffff, `rand` #000000. Use them as `--color-blauwgrijs`, `--color-lichtgrijs`, `--color-tekst-primair`, `--color-achtergrond`, `--color-rand`.
 - Font: Inter.
 - Use scoped styles in every component.
 
@@ -38,13 +39,16 @@ The Vue app lives in the subfolder `auraudio-oefenen-rush/`. Run all npm command
 Reusable components with `<slot>`. Cards contain no hard-coded text: all content is passed in through slots.
 
 ```vue
-<AppNavbar />
+<AppNavbar>
+  <!-- logo "Auraudio", links Home / Products / Contact,
+       icons person-fill / heart / cart3, <ThemeToggle /> -->
+</AppNavbar>
 
-<PageHero>VERIFY YOUR EMAIL</PageHero>
+<PageHero>VERIFIEER JE E-MAIL</PageHero>
 
 <GenericCard>
   <GenericCardHeader>
-    <p>Please enter the verification code <strong>we sent to your email address</strong> to complete the verification process</p>
+    <p>Vul de verificatiecode in die we naar je e-mailadres hebben gestuurd om de verificatie af te ronden.</p>
   </GenericCardHeader>
 
   <DigitOverview>
@@ -52,24 +56,32 @@ Reusable components with `<slot>`. Cards contain no hard-coded text: all content
   </DigitOverview>
 
   <GenericCardFooter>
-    <BaseButton>Verify mijn code</BaseButton>
-    <!-- loading / error / success message -->
+    <VerifyButton>Verifieer mijn code</VerifyButton>
+    <p>Geen code ontvangen? <button type="button">Code opnieuw versturen</button></p>
+    <!-- error / success message -->
   </GenericCardFooter>
 </GenericCard>
 
-<ImageBanner />
+<ImageBanner />  <!-- photo with 20% black overlay -->
 
-<NewsletterSignup />
+<NewsletterSignup>
+  <!-- "Focus by day. Flow by night." / "Schrijf je nu in voor onze nieuwsbrief!"
+       email field + "inschrijven" button -->
+</NewsletterSignup>
 
 <AppFooter>
-  <FooterLinkList title="...">  <!-- links via <slot> -->
+  <FooterLinkList title="Navigatie">  <!-- Homepage, Products, Account, Contact, Winkelmandje, Verlanglijstje -->
+  <FooterLinkList title="Hulp">       <!-- Klantenservices, Help Chatbot, FAQ, Order status, Over ons -->
+  <FooterLinkList title="Contact">    <!-- Tel: +320 000 000, Mail: info@auraudio.com -->
+  <!-- bottom bar: instagram, facebook, linkedin icons -->
 </AppFooter>
 ```
 
 ## Composables
 - Put reusable logic in `src/composables/` as `.ts` files; names start with `use`.
 - `useVerificationCode()`: holds the 6 digits, paste handling, `isComplete` (computed), `fullCode` (computed).
-- `useVerify()`: does the fetch and returns `isLoading`, `error`, `isVerified` (refs) and a `verify()` function.
+- `useVerify()`: does the fetch and returns `isLoading`, `error`, `isVerified` (refs), a `verify()` and a `resendCode()` function.
+- `useTheme()`: holds the current theme (light/dark) and a `toggleTheme()` function.
 - Components only handle display; the logic lives in the composables.
 - Type props, emits and return values (`defineProps<...>()`, `defineEmits<...>()`).
 
@@ -77,10 +89,16 @@ Reusable components with `<slot>`. Cards contain no hard-coded text: all content
 - 6 input boxes, digits only (`inputmode="numeric"`, `maxlength="1"`).
 - After typing a digit, focus moves to the next box automatically; Backspace in an empty box moves back.
 - Pasting a full code fills all 6 boxes.
-- "Verify mijn code" is disabled until all 6 boxes are filled.
-- Loading state is visible while verifying; the button is disabled during loading.
-- Error (wrong code or network failure): show a clear error message; the boxes stay editable.
-- Accessibility: every box has an `aria-label` ("Digit 1 of 6", …), and the button is a real `<button>`.
+- "Verifieer mijn code" is disabled until all 6 boxes are filled.
+- `VerifyButton` has the states from the Figma component "Verificatieknop":
+  - **Default**: enter the code and verify.
+  - **Loading**: while the code is being checked: disabled + spinner.
+  - **Succes**: after successful verification, leads to the account.
+  - With a wrong code the button goes back to **Default** and an error message is shown; the boxes stay editable.
+- Network failure: show a clear error message (not in Figma, must be in the specs).
+- "Code opnieuw versturen" requests a new code, clears the boxes and puts focus on the first box.
+- `ThemeToggle` switches between light (knob left, sun) and dark (knob right, moon) mode.
+- Accessibility: every box has an `aria-label` ("Cijfer 1 van 6", …), buttons are real `<button>` elements, the theme toggle has an `aria-label`.
 
 ## OpenSpec + GitHub
 - Follow the specs in `openspec/`. Do not deviate from them without asking.

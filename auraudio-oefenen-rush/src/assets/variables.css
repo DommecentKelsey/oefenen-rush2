@@ -1,0 +1,53 @@
+/* Design tokens uit Figma (frame 1:925, get_variable_defs) */
+:root {
+  /* Merkkleuren (Figma-variabelen) */
+  --color-blauwgrijs: #bac8d8;
+  --color-lichtgrijs: #ebeff4;
+  --color-tekst-primair: #000000;
+  --color-achtergrond: #ffffff;
+  --color-rand: #000000;
+
+  /* Kleuren */
+  --color-black: #000000;
+  --color-text-default: #1e1e1e;
+  --color-icon-default: #1e1e1e;
+  --color-border-default: #d9d9d9;
+  --color-gray-50: #fafafa;
+  --color-gray-600: #6c757d;
+  --color-gray-800: #343a40;
+  --color-white: #ffffff;
+
+  /* Spacing */
+  --space-300: 12px;
+  --space-400: 16px;
+  --space-600: 24px;
+  --space-800: 32px;
+  --space-4000: 160px;
+
+  /* Radius (vaste waarden in Figma, geen variabelen) */
+  --radius-button: 6px;
+  --radius-digit: 10px;
+  --radius-pill: 28px;
+
+  /* Stroke */
+  --stroke-border: 1px;
+
+  /* Typografie */
+  --font-family: 'Inter', sans-serif;
+  --font-size-body: 16px;
+  --font-size-text-lg: 18px;
+  --font-size-text-xl: 20px;
+  --line-height-text-xl: 30px;
+  --font-size-display-xs: 24px;
+  --font-size-display-sm: 30px;
+  --font-size-display-xl: 60px;
+  --line-height-display-xl: 72px;
+  --letter-spacing-display-xl: -1.2px;
+  --font-size-intro: 40px;
+  --line-height-intro: 60px;
+  --letter-spacing-intro: -0.8px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
