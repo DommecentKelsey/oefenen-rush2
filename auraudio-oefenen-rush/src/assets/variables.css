@@ -1,11 +1,14 @@
-/* Design tokens uit Figma (frame 1:925, get_variable_defs) */
+/* Design tokens uit Figma (frame 1:925, get_variable_defs + collectie "Kleuren") */
 :root {
-  /* Merkkleuren (Figma-variabelen) */
+  /* Merkkleuren (Figma-variabelen, mode Light) */
   --color-blauwgrijs: #bac8d8;
   --color-lichtgrijs: #ebeff4;
   --color-tekst-primair: #000000;
+  --color-tekst-secundair: #6b757d;
   --color-achtergrond: #ffffff;
   --color-rand: #000000;
+  --color-feedback-fout: #d92d20;
+  --color-feedback-succes: #129657;
 
   /* Kleuren */
   --color-black: #000000;
@@ -14,40 +17,121 @@
   --color-border-default: #d9d9d9;
   --color-gray-50: #fafafa;
   --color-gray-600: #6c757d;
+  --color-gray-700: #535862;
   --color-gray-800: #343a40;
   --color-white: #ffffff;
+  --color-placeholder: #49454f;
+  --color-overlay: rgb(0 0 0 / 20%);
 
   /* Spacing */
+  --space-100: 4px;
+  --space-200: 8px;
   --space-300: 12px;
   --space-400: 16px;
   --space-600: 24px;
+  --space-700: 28px;
   --space-800: 32px;
+  --space-1200: 48px;
+  --space-2000: 80px;
   --space-4000: 160px;
+
+  /* Layout (vaste maten uit het 1440px-frame) */
+  --layout-page-width: 1440px;
+  --layout-inset: 109px;
+  --layout-navbar-height: 92px;
+  --layout-hero-height: 300px;
+  --layout-card-text-width: 842px;
+  --layout-banner-height: 344px;
+  --layout-newsletter-height: 352px;
+  --layout-newsletter-width: 555px;
+  --layout-newsletter-button-width: 187px;
+  --layout-footer-min-height: 542px;
+  --layout-footer-column: 262px;
+  --layout-footer-gap: 143px;
+  --layout-bottom-bar-height: 59px;
+  --layout-bottom-bar-inset: 114px;
+
+  /* Componentmaten */
+  --size-digit-width: 80px;
+  --size-digit-height: 110px;
+  --size-button-width: 444px;
+  --size-button-height: 71px;
+  --size-input-height: 48px;
+  --size-icon-nav: 25px;
+  --size-icon-social: 28px;
+  --size-toggle-width: 60px;
+  --size-toggle-height: 32px;
+  --size-toggle-knob: 24px;
+  --size-toggle-icon: 14px;
+  --size-spinner: 22px;
 
   /* Radius (vaste waarden in Figma, geen variabelen) */
   --radius-button: 6px;
   --radius-digit: 10px;
+  --radius-toggle-knob: 12px;
+  --radius-toggle: 16px;
   --radius-pill: 28px;
 
   /* Stroke */
   --stroke-border: 1px;
+  --stroke-feedback: 2px;
+  --stroke-spinner: 3px;
+  --stroke-focus: 3px;
+
+  /* Opacity */
+  --opacity-disabled: 0.55;
+  --opacity-spinner: 0.6;
+  --opacity-muted: 0.4;
+  --opacity-toggle-border: 20%;
+
+  /* Beweging */
+  --duration-fast: 0.3s;
+  --duration-spinner: 0.9s;
 
   /* Typografie */
   --font-family: 'Inter', sans-serif;
   --font-size-body: 16px;
+  --line-height-body: 1.4;
   --font-size-text-lg: 18px;
+  --line-height-text-lg: 28px;
   --font-size-text-xl: 20px;
   --line-height-text-xl: 30px;
   --font-size-display-xs: 24px;
+  --line-height-display-xs: 32px;
   --font-size-display-sm: 30px;
+  --line-height-display-sm: 38px;
   --font-size-display-xl: 60px;
   --line-height-display-xl: 72px;
   --letter-spacing-display-xl: -1.2px;
   --font-size-intro: 40px;
   --line-height-intro: 60px;
   --letter-spacing-intro: -0.8px;
+  --letter-spacing-newsletter: 0.2px;
+  --font-size-button: 32px;
+  --font-size-digit: 48px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+}
+
+/* Figma-collectie "Kleuren", mode Dark. Wordt actief via useTheme() (class op de app-root). */
+.theme-dark {
+  --color-blauwgrijs: #2b3646;
+  --color-lichtgrijs: #1b2129;
+  --color-tekst-primair: #f2f4f7;
+  --color-tekst-secundair: #98a2b3;
+  --color-achtergrond: #0f1217;
+  --color-rand: #667085;
+  --color-feedback-fout: #f97066;
+  --color-feedback-succes: #32d583;
+
+  --color-text-default: var(--color-tekst-primair);
+  --color-icon-default: var(--color-tekst-primair);
+  --color-gray-600: var(--color-tekst-secundair);
+  --color-gray-700: var(--color-tekst-primair);
+  --color-gray-800: var(--color-tekst-primair);
+  --color-gray-50: #0f1217;
+  --color-placeholder: var(--color-tekst-secundair);
+  --color-border-default: var(--color-rand);
 }

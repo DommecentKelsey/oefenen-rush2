@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div class="digit-overview" role="group" aria-label="Verification code">
+  <div class="digit-overview" role="group" aria-label="Verificatiecode">
     <slot />
   </div>
 </template>
@@ -13,5 +13,6 @@
   display: flex;
   justify-content: center;
   gap: var(--space-600);
+  padding: var(--space-200);
 }
 </style>

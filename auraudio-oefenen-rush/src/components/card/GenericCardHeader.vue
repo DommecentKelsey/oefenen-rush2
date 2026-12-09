@@ -10,7 +10,7 @@
 
 <style scoped>
 .generic-card-header {
-  max-width: 842px;
+  max-width: var(--layout-card-text-width);
   text-align: center;
   font-family: var(--font-family);
   font-size: var(--font-size-intro);

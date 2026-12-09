@@ -13,8 +13,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-800);
-  padding: var(--space-800) var(--space-600);
+  gap: var(--space-600);
+  padding: var(--space-2000) var(--space-600) var(--space-1200);
   background-color: var(--color-achtergrond);
 }
 </style>

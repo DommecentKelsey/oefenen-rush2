@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Footer van de card: knop en meldingen komen via de slot.
+// Footer van de card: melding, knop en links komen via de slot.
 </script>
 
 <template>
